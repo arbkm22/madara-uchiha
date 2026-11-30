@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Madara Uchiha</title>
+<meta name="description" content="A fan-made 3D manga tribute to Madara Uchiha: his powers, his feats, and the fear his name carries.">
+<meta name="theme-color" content="#08060a">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Patrick+Hand+SC&family=Shippori+Mincho:wght@500;700;800&family=Yuji+Syuku&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="ash" aria-hidden="true"></canvas>
+<div class="vignette" id="vignette" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="masthead">
+  <a class="mast-id" href="#cover"><span lang="ja">ビンゴブック</span><span>Entry Ω</span></a>
+  <button class="sound" id="sound" type="button" aria-pressed="false">
+    <span class="sound-dot" aria-hidden="true"></span><span class="sound-label">Sound off</span>
+  </button>
+</header>
+
+<!-- Cold open. Click or press any key to skip. -->
+<div class="intro" id="intro" aria-hidden="true">
+  <p class="intro-line l1">Every shinobi learns this name before they learn to throw a kunai.</p>
+  <p class="intro-line l2">They learn it as a warning.</p>
+  <div class="intro-eyes" data-art="introEyes"></div>
+  <span class="intro-skip">Click to skip</span>
+</div>
+
+<main class="stage" id="stage">
+
+  <!-- ═════════════ COVER ═════════════ -->
+  <section class="sheet-wrap" id="cover" aria-labelledby="cover-title" data-shake="620">
+    <div class="sheet-enter">
+      <article class="sheet sheet--cover">
+        <div class="panels">
+          <div class="panel panel--cover">
+            <div class="art art--blood">
+              <div class="layer" data-depth="-1" data-art="coverSky" data-seed="7"></div>
+              <div class="layer" data-depth="-.45" data-art="battlefield" data-seed="5"></div>
+              <div class="layer" data-depth=".35" data-art="foreground" data-seed="9"></div>
+              <div class="tone tone--light"></div>
+            </div>
+
+            <div class="cover-meta float" style="--z:26px">
+              <span>Shinobi Bingo Book</span><span>Entry Ω · Restricted</span>
+            </div>
+
+            <h1 class="cover-title float" id="cover-title" style="--z:70px">
+              <span class="t1">Madara</span><span class="t2">Uchiha</span>
+            </h1>
+            <p class="cover-vert float" style="--z:46px" lang="ja">うちはマダラ</p>
+
+            <p class="caption caption--dark cover-sub" style="--z:40px; --delay:.15s">
+              Co-founder of the Hidden Leaf. The only rival the God of Shinobi ever had.
+              The name every Kage is taught to fear.
+            </p>
+
+            <div class="inset float" style="--z:18px">
+              <div class="art art--paper">
+                <div class="layer" data-depth=".25" data-art="focus" data-seed="2" data-n="170"></div>
+              </div>
+            </div>
+            <div class="pop pop--scout" style="--z:150px; --delay:.1s" data-art="scout"></div>
+            <div class="bubble bubble--burst cover-burst" style="--z:200px; --delay:.5s; --rot:-4deg"><span>He's back!! Everyone, run!!</span></div>
+            <span class="sfx cover-sfx" style="--z:120px; --delay:.3s; --rot:8deg" lang="ja"><span>ドンッ</span></span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═════════════ CHAPTER 1 ═════════════ -->
+  <section class="sheet-wrap" id="ch1" aria-labelledby="ch1-t">
+    <div class="sheet-enter">
+      <article class="sheet">
+        <header class="sheet-head">
+          <span class="ch-no" lang="ja">第一話</span>
+          <h2 id="ch1-t">The Name</h2>
+          <span class="ch-note">Fourth Great Ninja War · Allied camp</span>
+        </header>
+        <div class="panels panels--ch1">
+          <div class="panel" style="grid-area:a">
+            <div class="art art--night">
+              <div class="layer" data-depth="-.8" data-art="stars" data-seed="3"></div>
+              <div class="layer" data-depth=".25" data-art="camp" data-seed="4"></div>
+            </div>
+            <p class="caption" style="--z:24px">Eighty thousand shinobi from five nations, camped under one banner for the first time in history.</p>
+            <div class="bubble bubble--m-low" data-tail="dr" style="--z:48px; --delay:.5s; right:6%; top:10%">The reanimated ones go down once you seal them. We've got this.</div>
+          </div>
+
+          <div class="panel" style="grid-area:b">
+            <div class="art art--paper">
+              <div class="layer" data-depth=".3" data-art="runner"></div>
+              <div class="tone"></div>
+            </div>
+            <div class="bubble" data-tail="dr" style="--z:44px; --delay:.7s; left:6%; top:8%">The Fourth Division's gone quiet.</div>
+          </div>
+
+          <div class="panel" style="grid-area:c">
+            <div class="art art--paper">
+              <div class="layer" data-depth=".45" data-art="turners"></div>
+            </div>
+            <div class="bubble" data-tail="dl" style="--z:44px; --delay:.9s; left:34%; top:10%">Quiet? Who's out there?</div>
+          </div>
+
+          <div class="panel" style="grid-area:d">
+            <div class="art art--black">
+              <div class="layer" data-depth="-.3" data-art="focus" data-seed="8" data-n="120" data-color="#3a0a14"></div>
+            </div>
+            <div class="bubble bubble--whisper" data-tail="dl" style="--z:30px; --delay:.4s; right:8%; top:10%">…Madara.</div>
+            <span class="sfx sfx--menace" style="--z:84px; --delay:.6s; right:5%; bottom:12%" lang="ja"><span>ゴゴゴゴ</span></span>
+            <div class="pop pop--vet" style="--z:140px; --delay:.8s" data-art="veteran"></div>
+            <div class="bubble" data-tail="dl" style="--z:170px; --delay:1.25s; left:40%; top:40%">Then it doesn't matter how many of us there are.</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═════════════ CHAPTER 2 ═════════════ -->
+  <section class="sheet-wrap" id="ch2" aria-labelledby="ch2-t" data-shake="1350">
+    <div class="sheet-enter">
+      <article class="sheet">
+        <header class="sheet-head">
+          <span class="ch-no" lang="ja">第二話</span>
+          <h2 id="ch2-t">Two Stars</h2>
+          <span class="ch-note">Allied Fourth Division · Midday</span>
+        </header>
+        <div class="panels panels--ch2">
+          <div class="panel" style="grid-area:a">
+            <div class="art art--black">
+              <div class="layer" data-depth="-.5" data-art="meteorSky" data-seed="6"></div>
+            </div>
+            <p class="caption caption--dark" style="--z:24px">He didn't march on the army. He looked up.</p>
+            <span class="sfx sfx--vert" style="--z:80px; --delay:.5s; right:5%; top:30%" lang="ja"><span>ゴォォォ</span></span>
+          </div>
+
+          <div class="panel" style="grid-area:b">
+            <div class="art art--paper">
+              <div class="layer" data-depth=".3" data-art="meteorUnder" data-seed="12"></div>
+            </div>
+            <p class="caption caption--low" style="--z:24px; --delay:.3s">The Tsuchikage threw everything he had at it. The stone began to slow.</p>
+          </div>
+
+          <div class="panel" style="grid-area:c">
+            <div class="art art--paper">
+              <div class="layer" data-depth=".4" data-art="crowd" data-seed="15"></div>
+              <div class="tone"></div>
+            </div>
+            <div class="bubble" data-tail="dl" style="--z:46px; --delay:.7s; right:6%; top:8%">He stopped it!!</div>
+          </div>
+
+          <div class="panel panel--sky" style="grid-area:d">
+            <div class="art art--ember">
+              <div class="layer" data-depth="-.6" data-art="skyWide" data-seed="21"></div>
+            </div>
+            <p class="caption caption--dark" style="--z:24px; --delay:.2s">Then the clouds split open a second time.</p>
+            <div class="pop pop--meteor" style="--z:170px; --delay:.65s" data-art="meteorPop" data-seed="31"></div>
+            <div class="bubble bubble--burst" style="--z:130px; --delay:1.25s; left:9%; bottom:12%; --rot:-3deg"><span>There's another one!!</span></div>
+            <span class="sfx" style="--z:100px; --delay:1s; left:30%; top:22%; --rot:-6deg" lang="ja"><span>ドドドド</span></span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═════════════ CHAPTER 3 ═════════════ -->
+  <section class="sheet-wrap" id="ch3" aria-labelledby="ch3-t">
+    <div class="sheet-enter">
+      <article class="sheet">
+        <header class="sheet-head">
+          <span class="ch-no" lang="ja">第三話</span>
+          <h2 id="ch3-t">The Forest Wakes</h2>
+          <span class="ch-note">Wood Release · Hashirama's cells</span>
+        </header>
+        <div class="panels panels--ch3">
+          <div class="panel" style="grid-area:a">
+            <div class="art art--paper">
+              <div class="layer" data-depth="-.2" data-art="rootsPanel" data-seed="41"></div>
+              <div class="tone"></div>
+            </div>
+            <p class="caption" style="--z:24px">He carried Hashirama Senju's cells. In Uchiha hands, Wood Release meant the ground itself changed sides.</p>
+            <div class="pop pop--roots" style="--z:120px; --delay:.5s" data-art="rootsPop" data-seed="44"></div>
+            <span class="sfx" style="--z:90px; --delay:.35s; left:5%; bottom:10%; --rot:-10deg" lang="ja"><span>メキメキ</span></span>
+          </div>
+
+          <div class="panel" style="grid-area:b">
+            <div class="art art--paper">
+              <div class="layer" data-depth="-.3" data-art="flowerForest" data-seed="52"></div>
+            </div>
+            <p class="caption caption--low" style="--z:24px; --delay:.3s">Then the forest bloomed. One breath of its pollen and whole companies fell asleep where they stood.</p>
+          </div>
+
+          <div class="panel" style="grid-area:c">
+            <div class="art art--dusk">
+              <div class="layer" data-depth="-.4" data-art="sleepers" data-seed="58"></div>
+            </div>
+            <div class="pop pop--medic" style="--z:140px; --delay:.4s" data-art="medic"></div>
+            <div class="bubble bubble--burst" style="--z:180px; --delay:.85s; left:30%; top:10%; --rot:2deg"><span>Cover your mouths! Don't breathe it in!</span></div>
+            <p class="caption caption--dark caption--corner" style="--z:24px; --delay:1.4s">Nobody remembers falling asleep.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═════════════ CHAPTER 4 ═════════════ -->
+  <section class="sheet-wrap" id="ch4" aria-labelledby="ch4-t" data-shake="900">
+    <div class="sheet-enter">
+      <article class="sheet">
+        <header class="sheet-head">
+          <span class="ch-no" lang="ja">第四話</span>
+          <h2 id="ch4-t">Five Kage</h2>
+          <span class="ch-note">Five nations · One battlefield</span>
+        </header>
+        <div class="panels panels--ch4">
+          <div class="panel" style="grid-area:a">
+            <div class="art art--paper">
+              <div class="layer" data-depth="-.3" data-art="focus" data-seed="61" data-n="150"></div>
+              <div class="layer plates-layer" data-depth=".2">
+                <div class="plates">
+                  <div class="plate" data-k="火"><b lang="ja">火</b><span>Fire</span></div>
+                  <div class="plate" data-k="水"><b lang="ja">水</b><span>Water</span></div>
+                  <div class="plate" data-k="風"><b lang="ja">風</b><span>Wind</span></div>
+                  <div class="plate" data-k="雷"><b lang="ja">雷</b><span>Lightning</span></div>
+                  <div class="plate" data-k="土"><b lang="ja">土</b><span>Earth</span></div>
+                </div>
+              </div>
+            </div>
+            <p class="caption" style="--z:24px">The five Kage. The strongest shinobi of the five great nations, fighting side by side.</p>
+          </div>
+
+          <div class="panel" style="grid-area:b">
+            <div class="art art--black">
+              <div class="layer plates-layer" data-depth=".2">
+                <div class="plates plates--broken">
+                  <div class="plate" data-k="火"><b lang="ja">火</b><span>Fire</span></div>
+                  <div class="plate" data-k="水"><b lang="ja">水</b><span>Water</span></div>
+                  <div class="plate" data-k="風"><b lang="ja">風</b><span>Wind</span></div>
+                  <div class="plate" data-k="雷"><b lang="ja">雷</b><span>Lightning</span></div>
+                  <div class="plate" data-k="土"><b lang="ja">土</b><span>Earth</span></div>
+                </div>
+              </div>
+            </div>
+            <p class="caption caption--dark" style="--z:24px; --delay:.2s">He fought all five at once.</p>
+            <div class="pop pop--slash" style="--z:100px; --delay:.55s" data-art="slashPop" data-seed="66"></div>
+          </div>
+
+          <div class="panel" style="grid-area:c">
+            <div class="art art--night">
+              <div class="layer" data-depth="-.5" data-art="clones" data-seed="71"></div>
+            </div>
+            <p class="caption caption--dark" style="--z:24px; --delay:.2s">Midway through, he made wood clones. Every one of them raised a Susanoo of its own.</p>
+            <div class="bubble bubble--m-low" data-tail="dr" style="--z:60px; --delay:.9s; right:17%; top:12%">He's… enjoying this.</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═════════════ CHAPTER 5 ═════════════ -->
+  <section class="sheet-wrap" id="ch5" aria-labelledby="ch5-t" data-shake="1100">
+    <div class="sheet-enter">
+      <article class="sheet">
+        <header class="sheet-head">
+          <span class="ch-no" lang="ja">第五話</span>
+          <h2 id="ch5-t">The Titan</h2>
+          <span class="ch-note">Perfect Susanoo</span>
+        </header>
+        <div class="panels panels--ch5">
+          <div class="panel" style="grid-area:a">
+            <div class="art art--spectral">
+              <div class="layer" data-depth="-.6" data-art="titan" data-seed="81"></div>
+            </div>
+            <p class="caption caption--dark" style="--z:24px">A warrior made of chakra, as tall as the mountains behind it.</p>
+            <div class="pop pop--arc" style="--z:150px; --delay:.7s" data-art="slashArc"></div>
+          </div>
+
+          <div class="panel" style="grid-area:b">
+            <div class="art art--paper">
+              <div class="layer" data-depth=".3" data-art="cutMountain" data-seed="84"></div>
+            </div>
+            <p class="caption" style="--z:24px; --delay:.3s">Its sword doesn't cut people. It cuts the horizon.</p>
+            <span class="sfx" style="--z:90px; --delay:.6s; right:6%; bottom:8%; --rot:-8deg" lang="ja"><span>ザンッ</span></span>
+          </div>
+
+          <div class="panel" style="grid-area:c">
+            <div class="art art--night">
+              <div class="layer" data-depth="-.3" data-art="watcher" data-seed="88"></div>
+            </div>
+            <div class="bubble" data-tail="dr" style="--z:50px; --delay:.8s; left:6%; top:10%">That isn't a jutsu. That's weather.</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═════════════ CHAPTER 6 ═════════════ -->
+  <section class="sheet-wrap" id="ch6" aria-labelledby="ch6-t">
+    <div class="sheet-enter">
+      <article class="sheet">
+        <header class="sheet-head">
+          <span class="ch-no" lang="ja">第六話</span>
+          <h2 id="ch6-t">The Eyes</h2>
+          <span class="ch-note">Dōjutsu · Three stages</span>
+        </header>
+        <div class="panels panels--ch6">
+          <div class="panel panel--eye" style="grid-area:a">
+            <div class="art art--black"><div class="layer" data-depth="-.3" data-art="focus" data-seed="91" data-n="110" data-color="#2a0a10"></div></div>
+            <div class="eye-slot float" style="--z:70px" data-art="eyeRed"></div>
+            <div class="eye-label float" style="--z:34px"><b lang="ja">写輪眼</b><span>Sharingan</span></div>
+            <p class="caption caption--low" style="--z:24px; --delay:.2s">Reads every movement before it lands, and copies any technique it sees.</p>
+          </div>
+          <div class="panel panel--eye" style="grid-area:b">
+            <div class="art art--black"><div class="layer" data-depth="-.3" data-art="focus" data-seed="92" data-n="110" data-color="#3a0a14"></div></div>
+            <div class="eye-slot float" style="--z:70px" data-art="eyeEternal"></div>
+            <div class="eye-label float" style="--z:34px"><b lang="ja">永遠の万華鏡写輪眼</b><span>Eternal Mangekyō</span></div>
+            <p class="caption caption--low" style="--z:24px; --delay:.4s">The first ever awakened, from his brother Izuna's eyes. It never goes blind.</p>
+          </div>
+          <div class="panel panel--eye" style="grid-area:c">
+            <div class="art art--black"><div class="layer" data-depth="-.3" data-art="focus" data-seed="93" data-n="110" data-color="#1e1640"></div></div>
+            <div class="eye-slot float" style="--z:70px" data-art="eyeViolet"></div>
+            <div class="eye-label float" style="--z:34px"><b lang="ja">輪廻眼</b><span>Rinnegan</span></div>
+            <p class="caption caption--low" style="--z:24px; --delay:.6s">The eyes of the Sage of Six Paths. He woke them at the end of a natural life.</p>
+          </div>
+          <div class="panel panel--stare" style="grid-area:d">
+            <div class="art art--black">
+              <div class="layer" data-depth="-.4" data-art="focus" data-seed="94" data-n="200" data-color="#24060c"></div>
+            </div>
+            <div class="pop pop--stare" style="--z:150px; --delay:.5s" data-art="stare"></div>
+            <p class="caption caption--dark caption--corner" style="--z:30px; --delay:1.2s">Look away if you like. They're still on you.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═════════════ BINGO BOOK ═════════════ -->
+  <section class="sheet-wrap" id="bingo" aria-labelledby="bingo-t" data-shake="1300">
+    <div class="sheet-enter">
+      <article class="sheet sheet--doc">
+        <header class="doc-head">
+          <span class="doc-jp" lang="ja">ビンゴブック</span>
+          <h2 id="bingo-t">Bingo Book · Entry Ω</h2>
+          <span class="doc-issue">Issued to jōnin and above. Do not copy.</span>
+          <div class="pop stamp" style="--z:90px; --rot:-11deg; --delay:1s"><span lang="ja">交戦禁止</span><small>Engagement prohibited</small></div>
+        </header>
+
+        <div class="doc-grid">
+          <div class="doc-col">
+            <dl class="fields">
+              <div><dt>Name</dt><dd>Madara Uchiha <span lang="ja">うちはマダラ</span></dd></div>
+              <div><dt>Clan</dt><dd>Uchiha, former head</dd></div>
+              <div><dt>Village</dt><dd>Hidden Leaf, co-founder. Defected.</dd></div>
+              <div><dt>Rank</dt><dd>None fits. Exceeds the S-rank scale.</dd></div>
+              <div><dt>Bounty</dt><dd>None posted. No hunter has ever taken the contract.</dd></div>
+              <div><dt>Status</dt><dd>Deceased. Reanimated. Restored to life. Treat every sighting as current.</dd></div>
+              <div class="order"><dt>Standing order</dt><dd>Do not engage. Do not meet his eyes. Flee, then report.</dd></div>
+            </dl>
+
+            <div class="natures">
+              <h3>Chakra natures</h3>
+              <ul>
+                <li><b lang="ja">火</b>Fire</li>
+                <li><b lang="ja">風</b>Wind</li>
+                <li><b lang="ja">雷</b>Lightning</li>
+                <li><b lang="ja">土</b>Earth</li>
+                <li><b lang="ja">水</b>Water</li>
+                <li><b lang="ja">木</b>Wood</li>
+                <li><b lang="ja">陰陽</b>Yin–Yang</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="doc-col">
+            <h3>Threat assessment</h3>
+            <p class="doc-note">Field scale, one to five. Every reading on this subject broke the scale.</p>
+            <div class="gauges">
+              <div class="gauge" style="--fill:1.24; --i:0"><span class="g-label">Ninjutsu</span><span class="g-track"><i></i><i></i><i></i><i></i><i></i><span class="g-bar"></span></span><span class="g-out" lang="ja">測定不能</span></div>
+              <div class="gauge" style="--fill:1.16; --i:1"><span class="g-label">Taijutsu</span><span class="g-track"><i></i><i></i><i></i><i></i><i></i><span class="g-bar"></span></span><span class="g-out" lang="ja">測定不能</span></div>
+              <div class="gauge" style="--fill:1.3; --i:2"><span class="g-label">Genjutsu</span><span class="g-track"><i></i><i></i><i></i><i></i><i></i><span class="g-bar"></span></span><span class="g-out" lang="ja">測定不能</span></div>
+              <div class="gauge" style="--fill:1.2; --i:3"><span class="g-label">Intelligence</span><span class="g-track"><i></i><i></i><i></i><i></i><i></i><span class="g-bar"></span></span><span class="g-out" lang="ja">測定不能</span></div>
+              <div class="gauge" style="--fill:1.12; --i:4"><span class="g-label">Strength</span><span class="g-track"><i></i><i></i><i></i><i></i><i></i><span class="g-bar"></span></span><span class="g-out" lang="ja">測定不能</span></div>
+              <div class="gauge" style="--fill:1.18; --i:5"><span class="g-label">Speed</span><span class="g-track"><i></i><i></i><i></i><i></i><i></i><span class="g-bar"></span></span><span class="g-out" lang="ja">測定不能</span></div>
+              <div class="gauge" style="--fill:1.28; --i:6"><span class="g-label">Stamina</span><span class="g-track"><i></i><i></i><i></i><i></i><i></i><span class="g-bar"></span></span><span class="g-out" lang="ja">測定不能</span></div>
+              <div class="gauge" style="--fill:1.14; --i:7"><span class="g-label">Hand seals</span><span class="g-track"><i></i><i></i><i></i><i></i><i></i><span class="g-bar"></span></span><span class="g-out" lang="ja">測定不能</span></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="techs-h">Known techniques</h3>
+        <ul class="techs">
+          <li class="tech tech--fire">
+            <span class="tech-k" lang="ja">火遁・豪火滅却</span>
+            <h4>Majestic Destroyer Flame</h4>
+            <p>A wall of fire as wide as a battlefield. The Allied Forces needed dozens of Water Style users working together just to hold it back.</p>
+          </li>
+          <li class="tech tech--fire">
+            <span class="tech-k" lang="ja">天碍震星</span>
+            <h4>Heaven-Shattering Star</h4>
+            <p>Pulls a meteor down from the sky. If someone manages to stop the first one, a second follows.</p>
+          </li>
+          <li class="tech tech--wood">
+            <span class="tech-k" lang="ja">木遁・樹界降誕</span>
+            <h4>Deep Forest Emergence</h4>
+            <p>Raises an entire forest in seconds, and every root and trunk in it is a weapon.</p>
+          </li>
+          <li class="tech tech--wood">
+            <span class="tech-k" lang="ja">木遁・花樹界降臨</span>
+            <h4>Flower Tree World</h4>
+            <p>A forest in full bloom. Anyone who breathes its pollen falls asleep on the spot.</p>
+          </li>
+          <li class="tech tech--spectral">
+            <span class="tech-k" lang="ja">完成体・須佐能乎</span>
+            <h4>Perfect Susanoo</h4>
+            <p>An armored giant of chakra the size of a mountain range. One swing of its sword reshapes the terrain.</p>
+          </li>
+          <li class="tech tech--ink">
+            <span class="tech-k" lang="ja">うちは返し</span>
+            <h4>Uchiha Return</h4>
+            <p>His war fan catches an incoming technique and sends it straight back at whoever threw it.</p>
+          </li>
+          <li class="tech tech--violet">
+            <span class="tech-k" lang="ja">輪墓・辺獄</span>
+            <h4>Limbo: Border Jail</h4>
+            <p>Invisible shadows of himself that fight from another dimension. Only the Rinnegan can see them coming.</p>
+          </li>
+          <li class="tech tech--blood">
+            <span class="tech-k" lang="ja">イザナギ</span>
+            <h4>Izanagi</h4>
+            <p>Rewrites reality for a moment, at the cost of an eye. He used it to undo his own death.</p>
+          </li>
+          <li class="tech tech--violet">
+            <span class="tech-k" lang="ja">求道玉</span>
+            <h4>Truth-Seeking Balls</h4>
+            <p>Black orbs that combine every nature at once. Ordinary ninjutsu simply disappears on contact.</p>
+          </li>
+          <li class="tech tech--blood">
+            <span class="tech-k" lang="ja">無限月読</span>
+            <h4>Infinite Tsukuyomi</h4>
+            <p>A genjutsu projected onto the moon itself. Everyone it shines on dreams forever.</p>
+          </li>
+        </ul>
+
+      </article>
+    </div>
+  </section>
+
+  <!-- ═════════════ RECORD OF INCIDENTS ═════════════ -->
+  <section class="sheet-wrap" id="record" aria-labelledby="record-t">
+    <div class="sheet-enter">
+      <article class="sheet sheet--doc sheet--ledger">
+        <header class="doc-head">
+          <span class="doc-jp" lang="ja">事件記録</span>
+          <h2 id="record-t">Record of Incidents</h2>
+          <span class="doc-issue">Compiled from survivor statements, oldest first.</span>
+        </header>
+
+        <ol class="ledger">
+          <li>
+            <span class="seal" lang="ja">壱</span>
+            <div><span class="era">Warring States era</span><h3>The only match for the God of Shinobi</h3>
+            <p>Led the Uchiha against Hashirama Senju for years. No one else on any battlefield could stand in front of either of them.</p></div>
+          </li>
+          <li>
+            <span class="seal" lang="ja">弐</span>
+            <div><span class="era">Founding</span><h3>Built the Hidden Leaf</h3>
+            <p>Made peace with the Senju and co-founded the first shinobi village, ending generations of clan war.</p></div>
+          </li>
+          <li>
+            <span class="seal" lang="ja">参</span>
+            <div><span class="era">Before the village</span><h3>The first Eternal Mangekyō</h3>
+            <p>Took his brother Izuna's eyes and became the first Uchiha in history whose Sharingan would never go blind.</p></div>
+          </li>
+          <li>
+            <span class="seal" lang="ja">肆</span>
+            <div><span class="era">Valley of the End</span><h3>Carved a valley out of a fight</h3>
+            <p>Bent the Nine-Tailed Fox to his will with his eyes alone and fought Hashirama so hard the land itself was reshaped.</p></div>
+          </li>
+          <li>
+            <span class="seal" lang="ja">伍</span>
+            <div><span class="era">Decades in hiding</span><h3>Outlived his own death</h3>
+            <p>Absorbed Hashirama's cells, escaped death with Izanagi, and awakened the Rinnegan in old age.</p></div>
+          </li>
+          <li>
+            <span class="seal" lang="ja">陸</span>
+            <div><span class="era">From the grave</span><h3>Set the war in motion</h3>
+            <p>Planned the Moon's Eye before he died and left Obito to carry it out. The war started on his schedule.</p></div>
+          </li>
+          <li>
+            <span class="seal" lang="ja">漆</span>
+            <div><span class="era">Fourth Great Ninja War</span><h3>Two meteors</h3>
+            <p>Reanimated on the battlefield, he dropped a meteor on the Allied Forces. When it was stopped, he dropped another.</p></div>
+          </li>
+          <li>
+            <span class="seal" lang="ja">捌</span>
+            <div><span class="era">Fourth Great Ninja War</span><h3>Five Kage, one opponent</h3>
+            <p>Took on all five Kage together and left every one of them on the ground.</p></div>
+          </li>
+          <li>
+            <span class="seal" lang="ja">玖</span>
+            <div><span class="era">Fourth Great Ninja War</span><h3>Jinchūriki of the Ten-Tails</h3>
+            <p>Restored to life, he sealed the Ten-Tails inside himself and gained the power of the Sage of Six Paths.</p></div>
+          </li>
+          <li>
+            <span class="seal" lang="ja">拾</span>
+            <div><span class="era">The end of the war</span><h3>Put the whole world to sleep</h3>
+            <p>Cast the Infinite Tsukuyomi on every living person at the same time.</p></div>
+          </li>
+        </ol>
+
+        <p class="ledger-end">No shinobi ever beat him in a fight. He was betrayed by the shadow he believed he had created.</p>
+
+        <div class="statements">
+          <h3>Survivor statements</h3>
+          <div class="statement-row">
+            <figure class="statement"><blockquote class="bubble bubble--flat">I've fought a tailed beast. A tailed beast gets tired.</blockquote><figcaption>Chūnin, Allied Fourth Division</figcaption></figure>
+            <figure class="statement"><blockquote class="bubble bubble--flat">He wasn't fighting us. He was waiting for someone worth fighting.</blockquote><figcaption>Sensory unit, Hidden Cloud</figcaption></figure>
+            <figure class="statement"><blockquote class="bubble bubble--flat">Fifty of us charged at once. He never moved his feet.</blockquote><figcaption>Jōnin, Hidden Sand</figcaption></figure>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═════════════ FINAL CHAPTER ═════════════ -->
+  <section class="sheet-wrap" id="finale" aria-labelledby="fin-t">
+    <div class="sheet-enter">
+      <article class="sheet">
+        <header class="sheet-head">
+          <span class="ch-no" lang="ja">最終話</span>
+          <h2 id="fin-t">The Dream</h2>
+          <span class="ch-note">Infinite Tsukuyomi</span>
+        </header>
+        <div class="panels panels--ch7">
+          <div class="panel" style="grid-area:a">
+            <div class="art art--night">
+              <div class="layer" data-depth="-.5" data-art="moonNight" data-seed="101"></div>
+            </div>
+            <p class="caption caption--dark" style="--z:24px">In the end he didn't need an army. He needed the moon.</p>
+          </div>
+          <div class="panel" style="grid-area:b">
+            <div class="art art--blood">
+              <div class="layer" data-depth="-.5" data-art="moonRings"></div>
+            </div>
+            <p class="caption caption--dark caption--low" style="--z:24px; --delay:.3s">One genjutsu, cast on everyone alive, all at once.</p>
+          </div>
+          <div class="panel" style="grid-area:c">
+            <div class="art art--blood">
+              <div class="layer" data-depth="-.4" data-art="cocoons" data-seed="107"></div>
+            </div>
+            <p class="caption caption--dark" style="--z:24px; --delay:.2s">No war. No loss. No waking up.</p>
+          </div>
+          <div class="panel panel--end" style="grid-area:d">
+            <div class="art art--black">
+              <div class="layer" data-depth="-.3" data-art="focus" data-seed="111" data-n="220" data-color="#1a0408"></div>
+            </div>
+            <div class="swarm" id="swarm"></div>
+            <div class="end-copy float" style="--z:60px">
+              <p class="end-line">You've read this far, so you think you're awake.</p>
+              <button class="close-book" id="close-book" type="button">Close the book</button>
+              <p class="end-reply" id="end-reply" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="colophon">
+  <p>A fan tribute. Madara Uchiha and <cite>Naruto</cite> were created by Masashi Kishimoto. Every illustration on this page is original and drawn in code.</p>
+  <a href="#cover">Back to the cover</a>
+</footer>
+
+<script src="js/art.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
